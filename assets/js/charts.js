@@ -1,140 +1,104 @@
-// กราฟแบบ SVG ที่วาดเอง: แท่งแนวนอนตามหมวดหมู่ และแท่งคู่รายเดือน
+// กราฟ SVG: แท่งรายช่วง 1–2 ชุดข้อมูล รองรับค่าติดลบ พร้อม tooltip
 const NS = 'http://www.w3.org/2000/svg';
-
 function el(name, attrs = {}, text) {
   const n = document.createElementNS(NS, name);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   if (text != null) n.textContent = text;
   return n;
 }
-
-// แท่งที่ปลายข้อมูลมนมุม 4px ส่วนฐานเป็นเหลี่ยม
-function hBarPath(x, y, w, h, r = 4) {
-  r = Math.min(r, w, h / 2);
-  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
-}
-function vBarPath(x, y, w, h, r = 4) {
-  r = Math.min(r, h, w / 2);
-  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
-}
-
-const tooltip = () => document.getElementById('tooltip');
-function showTip(evt, html) {
-  const t = tooltip();
-  t.innerHTML = html;
-  t.hidden = false;
-  const pad = 14;
-  const { innerWidth: W, innerHeight: H } = window;
-  const r = t.getBoundingClientRect();
-  let x = evt.clientX + pad, y = evt.clientY + pad;
-  if (x + r.width > W - 8) x = evt.clientX - r.width - pad;
-  if (y + r.height > H - 8) y = evt.clientY - r.height - pad;
-  t.style.left = x + 'px';
-  t.style.top = y + 'px';
-}
-function hideTip() { tooltip().hidden = true; }
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-/** rows: [{label, value, count}] เรียงจากมากไปน้อย */
-export function renderCategoryBars(container, rows, fmt) {
-  container.innerHTML = '';
-  if (!rows.length) {
-    container.innerHTML = '<div class="chart-empty">ยังไม่มีรายจ่ายในเดือนนี้</div>';
-    return;
+// ปลายข้อมูลมน 4px ฐานเหลี่ยม (ขึ้นหรือลงจาก baseline)
+function bar(x, base, w, hgt, r = 4) {
+  const up = hgt >= 0;
+  const hh = Math.abs(hgt);
+  r = Math.min(r, hh, w / 2);
+  if (up) {
+    const y = base - hh;
+    return `M${x},${base}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${base}Z`;
   }
-  const W = Math.max(container.clientWidth, 280);
-  const rowH = 30, barH = 16, labelW = 112, valueW = 120;
-  const H = rows.length * rowH;
-  const plotW = Math.max(W - labelW - valueW, 40);
-  const max = Math.max(...rows.map(r => r.value));
-  const total = rows.reduce((s, r) => s + r.value, 0);
-
-  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'รายจ่ายตามหมวดหมู่: ' + rows.map(r => `${r.label} ${fmt(r.value)}`).join(', ') });
-
-  rows.forEach((r, i) => {
-    const y = i * rowH;
-    const w = Math.max((r.value / max) * plotW, 2);
-    const band = el('rect', { x: 0, y, width: W, height: rowH, class: 'hit hover-band', rx: 6 });
-    svg.append(band);
-    svg.append(el('text', { x: labelW - 10, y: y + rowH / 2 + 4, 'text-anchor': 'end', class: 'label-primary' }, r.label));
-    svg.append(el('path', { d: hBarPath(labelW, y + (rowH - barH) / 2, w, barH), class: 'bar' }));
-    const pct = total ? Math.round((r.value / total) * 100) : 0;
-    svg.append(el('text', { x: labelW + w + 8, y: y + rowH / 2 + 4 }, `${fmt(r.value)} · ${pct}%`));
-
-    const hit = el('rect', { x: 0, y, width: W, height: rowH, class: 'hit' });
-    hit.addEventListener('mousemove', e => {
-      band.classList.add('on');
-      showTip(e, `<div class="tt-title">${esc(r.label)}</div>
-        <div class="tt-row">${fmt(r.value)} (${pct}% ของรายจ่าย)</div>
-        <div class="tt-row">${r.count} รายการ</div>`);
-    });
-    hit.addEventListener('mouseleave', () => { band.classList.remove('on'); hideTip(); });
-    svg.append(hit);
-  });
-  container.append(svg);
+  const y = base + hh;
+  return `M${x},${base}V${y - r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y - r}V${base}Z`;
 }
-
-function niceMax(v) {
-  if (v <= 0) return 1000;
+function nice(v) {
+  if (v <= 0) return 0;
   const p = Math.pow(10, Math.floor(Math.log10(v)));
   const n = v / p;
-  const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
-  return step * p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
 }
-function shortNum(v) {
-  if (v >= 1e6) return (v / 1e6).toLocaleString('th-TH', { maximumFractionDigits: 1 }) + 'M';
-  if (v >= 1e3) return (v / 1e3).toLocaleString('th-TH', { maximumFractionDigits: 1 }) + 'k';
-  return v.toLocaleString('th-TH');
+function short(v) {
+  const a = Math.abs(v);
+  const t = (v, d) => String(Math.round(v * 10) / 10) + d; // 37.5 → "37.5k", 10 → "10k"
+  const s = a >= 1e6 ? t(a / 1e6, 'M') : a >= 1e3 ? t(a / 1e3, 'k') : String(Math.round(a));
+  return (v < 0 ? '-' : '') + s;
 }
 
-/** months: [{key, label, income, expense, current}] */
-export function renderTrend(container, months, fmt) {
+let tipEl;
+function tip(evt, html) {
+  tipEl ||= document.getElementById('tooltip');
+  tipEl.innerHTML = html;
+  tipEl.hidden = false;
+  const r = tipEl.getBoundingClientRect();
+  const p = 14;
+  let x = evt.clientX + p, y = evt.clientY + p;
+  if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - p;
+  if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - p;
+  tipEl.style.left = Math.max(8, x) + 'px';
+  tipEl.style.top = Math.max(8, y) + 'px';
+}
+const untip = () => { if (tipEl) tipEl.hidden = true; };
+window.addEventListener('scroll', untip, { passive: true });
+
+/**
+ * groups: [{label, values:[number, number?], tip: html, strong?: bool}]
+ * series: [{name, cls}]  cls = 's1' | 's2'
+ */
+export function barChart(container, { groups, series, height = 220, ariaLabel }) {
   container.innerHTML = '';
-  const W = Math.max(container.clientWidth, 280);
-  const H = 220, top = 10, bottom = 28, left = 44, right = 8;
+  const W = Math.max(container.clientWidth, 260);
+  const H = height, top = 12, bottom = 26, left = 46, right = 6;
+  const all = groups.flatMap(g => g.values);
+  // ระยะห่างเส้นแกนเท่ากัน และมี 0 เป็นเส้นหนึ่งเสมอ
+  const max = Math.max(0, ...all), min = Math.min(0, ...all);
+  const step = nice((max - min) / 4) || 1000;
+  const hi = Math.ceil(max / step) * step || step, lo = Math.floor(min / step) * step;
+  const span = hi - lo || 1;
   const plotH = H - top - bottom, plotW = W - left - right;
-  const max = niceMax(Math.max(...months.flatMap(m => [m.income, m.expense])));
-  const y = v => top + plotH - (v / max) * plotH;
+  const y = v => top + ((hi - v) / span) * plotH;
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': ariaLabel || '' });
 
-  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': 'รายรับและรายจ่าย 6 เดือน: ' + months.map(m => `${m.label} รับ ${fmt(m.income)} จ่าย ${fmt(m.expense)}`).join('; ') });
-
-  const ticks = 4;
+  const ticks = Math.round(span / step);
   for (let i = 0; i <= ticks; i++) {
-    const v = (max / ticks) * i;
+    const v = lo + step * i;
     const yy = y(v);
-    if (i > 0) svg.append(el('line', { x1: left, x2: W - right, y1: yy, y2: yy, class: 'gridline' }));
-    svg.append(el('text', { x: left - 6, y: yy + 4, 'text-anchor': 'end' }, shortNum(v)));
+    if (Math.abs(v) > 1e-9) svg.append(el('line', { x1: left, x2: W - right, y1: yy, y2: yy, class: 'gridline' }));
+    svg.append(el('text', { x: left - 6, y: yy + 4, 'text-anchor': 'end' }, short(v)));
   }
-
-  const slot = plotW / months.length;
-  const barW = Math.min(22, (slot - 16) / 2);
+  const slot = plotW / groups.length;
+  const n = series.length;
   const gap = 2;
-  months.forEach((m, i) => {
-    const cx = left + slot * i + slot / 2;
-    const band = el('rect', { x: cx - slot / 2 + 2, y: top, width: slot - 4, height: plotH, class: 'hit hover-band', rx: 6 });
-    svg.append(band);
-    const hi = plotH * (m.income / max), he = plotH * (m.expense / max);
-    if (m.income > 0) svg.append(el('path', { d: vBarPath(cx - gap / 2 - barW, top + plotH - hi, barW, hi), class: 'bar-income' }));
-    if (m.expense > 0) svg.append(el('path', { d: vBarPath(cx + gap / 2, top + plotH - he, barW, he), class: 'bar-expense' }));
-    svg.append(el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', class: m.current ? 'label-primary' : '' }, m.label));
+  const bw = Math.max(3, Math.min(20, (slot * 0.7 - gap * (n - 1)) / n));
+  const base = y(0);
+  const every = Math.ceil(groups.length / Math.max(1, Math.floor(plotW / 34)));
 
-    const hit = el('rect', { x: cx - slot / 2, y: 0, width: slot, height: H, class: 'hit' });
-    hit.addEventListener('mousemove', e => {
-      band.classList.add('on');
-      const net = m.income - m.expense;
-      showTip(e, `<div class="tt-title">${esc(m.fullLabel)}</div>
-        <div class="tt-row"><i class="swatch s-income"></i>รายรับ ${fmt(m.income)}</div>
-        <div class="tt-row"><i class="swatch s-expense"></i>รายจ่าย ${fmt(m.expense)}</div>
-        <div class="tt-row">คงเหลือ ${fmt(net)}</div>`);
+  groups.forEach((g, i) => {
+    const cx = left + slot * i + slot / 2;
+    const band = el('rect', { x: cx - slot / 2 + 1, y: top, width: Math.max(slot - 2, 1), height: plotH, rx: 6, class: 'band' });
+    svg.append(band);
+    const total = n * bw + (n - 1) * gap;
+    g.values.forEach((v, k) => {
+      if (!v) return;
+      const x = cx - total / 2 + k * (bw + gap);
+      svg.append(el('path', { d: bar(x, base, bw, base - y(v)), class: 'mark ' + series[k].cls }));
     });
-    hit.addEventListener('mouseleave', () => { band.classList.remove('on'); hideTip(); });
+    if (i % every === 0) svg.append(el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', class: g.strong ? 'strong' : '' }, g.label));
+    const hit = el('rect', { x: cx - slot / 2, y: 0, width: slot, height: H, class: 'hit' });
+    const show = e => { band.classList.add('on'); tip(e, g.tip); };
+    hit.addEventListener('mousemove', show);
+    hit.addEventListener('click', show);
+    hit.addEventListener('mouseleave', () => { band.classList.remove('on'); untip(); });
     svg.append(hit);
   });
-  svg.append(el('line', { x1: left, x2: W - right, y1: top + plotH, y2: top + plotH, class: 'baseline' }));
+  svg.append(el('line', { x1: left, x2: W - right, y1: base, y2: base, class: 'baseline' }));
   container.append(svg);
 }
+
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

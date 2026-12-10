@@ -1,0 +1,10 @@
+{
+  "name": "Dreamy Ledger · สมุดบัญชีแห่งความฝัน",
+  "short_name": "Dreamy Ledger",
+  "start_url": "./#/overview",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eeff",
+  "theme_color": "#e9defc",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

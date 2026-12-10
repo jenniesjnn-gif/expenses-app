@@ -1,0 +1,108 @@
+/* ธีม: โลกความฝันเสมือนจริง — ท้องฟ้าพาสเทล ลูกแก้วเรืองแสง ดาวระยิบ และขอบฟ้าดิจิทัล */
+:root {
+  color-scheme: light;
+  --ink: #3b2f5c;
+  --ink-2: #6b5f8c;
+  --ink-3: #8f84ad;
+  --surface: rgba(255, 255, 255, .64);
+  --surface-strong: rgba(255, 255, 255, .86);
+  --surface-solid: #fbf8ff;
+  --line: rgba(128, 104, 196, .2);
+  --line-strong: rgba(128, 104, 196, .36);
+  --accent: #7b5cf0;
+  --accent-ink: #5a3fd0;
+  --accent-soft: rgba(123, 92, 240, .12);
+  --pink: #ff8fc7;
+  --sky: #8fd8ff;
+  --dream: linear-gradient(120deg, #a98bff 0%, #ff92cf 52%, #84d2ff 100%);
+  --dream-ink: linear-gradient(120deg, #6a4ce2 0%, #c63f8c 55%, #2f83c9 100%);
+  --dream-soft: linear-gradient(120deg, rgba(169,139,255,.18), rgba(255,146,207,.18) 52%, rgba(132,210,255,.18));
+  --good: #0f8a62;
+  --good-soft: rgba(15, 138, 98, .12);
+  --bad: #d0306a;
+  --bad-soft: rgba(208, 48, 106, .1);
+  --warn: #a86400;
+  --warn-soft: rgba(214, 140, 20, .14);
+  /* สีกราฟ (ผ่านการตรวจ CVD และ contrast บนพื้นการ์ด) */
+  --s1: #6a4ce2;
+  --s2: #e24d8b;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px -12px rgba(98, 70, 180, .35), 0 2px 6px rgba(98, 70, 180, .08);
+  --glow: 0 0 0 1px rgba(255,255,255,.7) inset, 0 8px 24px -8px rgba(169, 139, 255, .6);
+  --font: "Prompt", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
+  --font-display: "Charm", "Prompt", serif;
+  --tabbar-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ece3ff 0%, #fbe7f3 46%, #e3f1ff 100%) fixed;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- ฉากหลังแห่งความฝัน ---------- */
+.dreamscape { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(48px); opacity: .7;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.o1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle at 35% 35%, #d7c6ff, #b59bff 55%, transparent 70%); }
+.o2 { width: 38vmax; height: 38vmax; right: -10vmax; top: 8vh; background: radial-gradient(circle at 50% 50%, #ffd0e8, #ff9fd0 55%, transparent 70%); animation-duration: 32s; animation-delay: -8s; }
+.o3 { width: 34vmax; height: 34vmax; left: 20vw; bottom: -14vmax; background: radial-gradient(circle, #c6ecff, #93d5ff 55%, transparent 70%); animation-duration: 29s; animation-delay: -14s; }
+.o4 { width: 18vmax; height: 18vmax; right: 18vw; bottom: 16vh; background: radial-gradient(circle, #fff3c9, #ffe08f 55%, transparent 70%); opacity: .45; animation-duration: 22s; }
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, -3vh, 0) scale(1.08); }
+  100% { transform: translate3d(-3vw, 4vh, 0) scale(.96); }
+}
+.stars, .stars::after {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 46% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 63% 74%, #fff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 78% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 56%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 82%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 54% 90%, #fff 50%, transparent 51%);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.stars::after { content: ""; transform: translate(7%, 11%) rotate(8deg); animation-delay: -2.5s; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+/* ขอบฟ้าโลกเสมือน: ตารางเส้นแสงจาง ๆ */
+.horizon {
+  position: absolute; left: -50%; right: -50%; bottom: -10vh; height: 48vh;
+  background-image:
+    linear-gradient(rgba(150, 120, 255, .28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 120, 255, .28) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.65), transparent 85%);
+          mask-image: linear-gradient(to top, rgba(0,0,0,.65), transparent 85%);
+  animation: glide 12s linear infinite;
+}
+@keyframes glide { to { background-position: 0 64px, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .stars, .stars::after, .horizon { animation: none; }
+}
+
+/* หัวข้อแบบลายมือเรืองแสง */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--dream-ink);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  letter-spacing: .01em;
+}

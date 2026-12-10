@@ -2,126 +2,51 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบค่าใช้จ่ายส่วนตัว</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dreamy Ledger · สมุดบัญชีแห่งความฝัน</title>
+  <meta name="theme-color" content="#e9defc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dreamy Ledger">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1>ค่าใช้จ่ายส่วนตัว</h1>
-    <div class="month-nav" aria-label="เลือกเดือน">
-      <button type="button" id="prev-month" class="icon-btn" aria-label="เดือนก่อนหน้า">‹</button>
-      <span id="month-label" class="month-label"></span>
-      <button type="button" id="next-month" class="icon-btn" aria-label="เดือนถัดไป">›</button>
-    </div>
+  <div class="dreamscape" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+    <div class="stars"></div>
+    <div class="horizon"></div>
+  </div>
+
+  <header class="appbar">
+    <a class="brand" href="#/overview">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">
+        <span class="brand-title">Dreamy Ledger</span>
+        <span class="brand-sub">สมุดบัญชีแห่งความฝัน</span>
+      </span>
+    </a>
+    <button type="button" id="sync-pill" class="sync-pill" data-state="off" title="สถานะการ sync">
+      <span class="dot"></span><span class="label">ยังไม่ได้ sync</span>
+    </button>
   </header>
 
-  <main class="container">
-    <section class="tiles" aria-label="สรุปเดือนนี้">
-      <div class="tile">
-        <div class="tile-label">รายรับ</div>
-        <div class="tile-value" id="sum-income">–</div>
-      </div>
-      <div class="tile">
-        <div class="tile-label">รายจ่าย</div>
-        <div class="tile-value" id="sum-expense">–</div>
-      </div>
-      <div class="tile">
-        <div class="tile-label">คงเหลือ</div>
-        <div class="tile-value" id="sum-balance">–</div>
-      </div>
-      <div class="tile">
-        <div class="tile-label">งบรายจ่ายต่อเดือน
-          <button type="button" id="edit-budget" class="link-btn">ตั้งค่า</button>
-        </div>
-        <div class="tile-value" id="budget-value">ยังไม่ได้ตั้ง</div>
-        <div class="meter" id="budget-meter" hidden>
-          <div class="meter-fill" id="budget-fill"></div>
-        </div>
-        <div class="tile-note" id="budget-note"></div>
-      </div>
-    </section>
+  <main id="view" class="view" tabindex="-1"></main>
 
-    <div class="grid">
-      <section class="card" aria-labelledby="form-title">
-        <h2 id="form-title">เพิ่มรายการ</h2>
-        <form id="tx-form" autocomplete="off">
-          <div class="seg" role="radiogroup" aria-label="ประเภท">
-            <label><input type="radio" name="type" value="expense" checked> <span>รายจ่าย</span></label>
-            <label><input type="radio" name="type" value="income"> <span>รายรับ</span></label>
-          </div>
-          <label class="field">
-            <span>จำนวนเงิน (บาท)</span>
-            <input type="number" name="amount" min="0.01" step="0.01" inputmode="decimal" required>
-          </label>
-          <label class="field">
-            <span>หมวดหมู่</span>
-            <select name="category" required></select>
-          </label>
-          <label class="field">
-            <span>วันที่</span>
-            <input type="date" name="date" required>
-          </label>
-          <label class="field">
-            <span>บันทึก</span>
-            <input type="text" name="note" maxlength="120" placeholder="เช่น ข้าวกลางวัน">
-          </label>
-          <div class="form-actions">
-            <button type="submit" class="btn primary" id="submit-btn">บันทึก</button>
-            <button type="button" class="btn" id="cancel-edit" hidden>ยกเลิกการแก้ไข</button>
-          </div>
-        </form>
-      </section>
+  <nav class="sheet-tabs" aria-label="เมนูหลัก">
+    <a href="#/overview" data-tab="overview"><span class="ico">✧</span><span>ภาพรวม</span></a>
+    <a href="#/budget" data-tab="budget"><span class="ico">❀</span><span>งบรายเดือน</span></a>
+    <a href="#/log" data-tab="log"><span class="ico">✎</span><span>บันทึกจ่าย</span></a>
+    <a href="#/shop" data-tab="shop"><span class="ico">♔</span><span>ร้านค้า</span></a>
+    <a href="#/settings" data-tab="settings"><span class="ico">⚙</span><span>ตั้งค่า</span></a>
+  </nav>
 
-      <section class="card" aria-labelledby="cat-title">
-        <h2 id="cat-title">รายจ่ายตามหมวดหมู่</h2>
-        <div id="cat-chart" class="chart"></div>
-      </section>
-    </div>
-
-    <section class="card" aria-labelledby="trend-title">
-      <h2 id="trend-title">รายรับ-รายจ่าย 6 เดือนล่าสุด</h2>
-      <div class="legend" aria-hidden="true">
-        <span class="legend-item"><i class="swatch s-income"></i>รายรับ</span>
-        <span class="legend-item"><i class="swatch s-expense"></i>รายจ่าย</span>
-      </div>
-      <div id="trend-chart" class="chart"></div>
-    </section>
-
-    <section class="card" aria-labelledby="list-title">
-      <div class="list-head">
-        <h2 id="list-title">รายการในเดือนนี้</h2>
-        <div class="filters">
-          <select id="filter-category" aria-label="กรองหมวดหมู่"></select>
-          <input type="search" id="filter-text" placeholder="ค้นหาบันทึก" aria-label="ค้นหา">
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="tx-table">
-          <thead>
-            <tr><th>วันที่</th><th>หมวดหมู่</th><th>บันทึก</th><th class="num">จำนวนเงิน</th><th></th></tr>
-          </thead>
-          <tbody id="tx-body"></tbody>
-        </table>
-      </div>
-      <p id="empty-msg" class="muted" hidden>ยังไม่มีรายการในเดือนนี้</p>
-    </section>
-
-    <section class="card" aria-labelledby="data-title">
-      <h2 id="data-title">ข้อมูล</h2>
-      <p class="muted">ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ควรสำรองไว้เป็นระยะ</p>
-      <div class="form-actions">
-        <button type="button" class="btn" id="export-csv">ส่งออก CSV (Excel)</button>
-        <button type="button" class="btn" id="export-json">สำรองข้อมูล (JSON)</button>
-        <label class="btn">นำเข้าข้อมูล (JSON)
-          <input type="file" id="import-json" accept="application/json,.json" hidden>
-        </label>
-      </div>
-    </section>
-  </main>
-
-  <div id="tooltip" class="tooltip" role="status" hidden></div>
-  <footer class="footer">© <span id="year"></span> ค่าใช้จ่ายส่วนตัว</footer>
-  <script type="module" src="assets/js/app.js"></script>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
