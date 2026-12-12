@@ -451,7 +451,8 @@ input:not([type=checkbox]):not([type=radio]):not(.cell-input), textarea, .dd-btn
   background-color: var(--glass-strong); border-color: var(--glass-border);
 }
 .sheet thead th, .sheet .sticky { background: transparent; }
-.sheet-wrap .sheet thead th, .sheet-wrap .sheet .sticky { background: var(--surface-solid); }
+/* หัวตารางและคอลัมน์ติดซ้าย: กระจกฝ้า (บังตัวเลขที่เลื่อนผ่านแต่ไม่เป็นกล่องขาว) */
+.sheet-wrap .sheet thead th, .sheet-wrap .sheet .sticky { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 .sheet tfoot td { background: var(--glass-strong); }
 .seg { background: rgba(120, 140, 130, .14); }
 .stat.hero { box-shadow: var(--glass-shine), var(--glass-shadow); }
@@ -462,3 +463,26 @@ input:not([type=checkbox]):not([type=radio]):not(.cell-input), textarea, .dd-btn
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card, .appbar, .sheet-tabs, .dialog, .dd-list { background: var(--surface); }
 }
+
+/* แถวตารางตอนชี้เมาส์: กระจกโปร่ง มุมมน แทนพื้นขาวสี่เหลี่ยม */
+.sheet tbody tr:hover td, .sheet tbody tr:hover td.sticky { background: var(--row-hover); }
+.sheet tbody tr:hover td:first-child { border-radius: 14px 0 0 14px; box-shadow: inset 1px 0 0 var(--row-hover-ring), inset 0 1px 0 var(--row-hover-ring), inset 0 -1px 0 var(--row-hover-ring); }
+.sheet tbody tr:hover td:last-child { border-radius: 0 14px 14px 0; box-shadow: inset -1px 0 0 var(--row-hover-ring), inset 0 1px 0 var(--row-hover-ring), inset 0 -1px 0 var(--row-hover-ring); }
+.sheet tbody tr:hover td:not(:first-child):not(:last-child) { box-shadow: inset 0 1px 0 var(--row-hover-ring), inset 0 -1px 0 var(--row-hover-ring); }
+.sheet tbody tr:hover td:only-child { border-radius: 14px; }
+.sheet tbody tr td { transition: background-color .15s; }
+/* ตารางที่เลื่อนได้: คอลัมน์ติดซ้ายต้องทึบ ไม่งั้นตัวเลขทับกันตอนเลื่อน */
+.sheet-wrap .sheet tbody tr:hover td.sticky { background: var(--glass-strong); }
+@media (hover: none) { .sheet tbody tr:hover td { background: transparent; box-shadow: none; } }
+
+/* แถวรวมท้ายตาราง: มุมมน */
+.sheet tfoot td:first-child { border-radius: 14px 0 0 14px; }
+.sheet tfoot td:last-child { border-radius: 0 14px 14px 0; }
+.sheet thead th { border-bottom-color: var(--glass-border); }
+/* จอกว้าง: ตารางไม่ต้องเลื่อนข้าง ให้หัวตาราง/คอลัมน์แรกโปร่งไปกับการ์ด */
+@media (min-width: 701px) {
+  .sheet-wrap:not(.tall) .sheet thead th, .sheet-wrap:not(.tall) .sheet .sticky,
+  .sheet-wrap:not(.tall) .sheet tbody tr:hover td.sticky { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sheet-wrap:not(.tall) .sheet tbody tr:hover td.sticky { background: var(--row-hover); }
+}
+.sheet td.neg { border-radius: 10px; }
