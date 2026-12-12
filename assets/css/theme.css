@@ -37,7 +37,7 @@
   --radius-sm: 12px;
   --shadow: 0 6px 22px -14px rgba(33, 80, 50, .45);
   --font: "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
-  --font-display: "Mali", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-display: var(--font);
   --tabbar-h: 66px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --appbar-bg: rgba(255, 255, 255, .82);

@@ -13,7 +13,7 @@ a { color: var(--accent-ink); }
 }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: inherit; min-width: 0; }
 .brand-mark { width: 38px; height: 38px; flex: none; display: block; border-radius: 11px; box-shadow: 0 4px 12px -6px rgba(217, 61, 120, .55); }
-.brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.22rem; letter-spacing: 0; line-height: 1;
+.brand-title { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; letter-spacing: 0; line-height: 1;
   background: linear-gradient(90deg, #2f8a4b, #d93d78 70%, #2b8fd6); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root[data-theme="dark"] .brand-title { background: linear-gradient(90deg, #8de0a6, #ff94bb 65%, #8cc4ff); -webkit-background-clip: text; background-clip: text; }
 .brand-sub { display: block; font-size: .68rem; color: var(--ink-3); margin-top: .15rem; }
