@@ -106,7 +106,7 @@ function monthView() {
       h('h2', { class: 'card-title' }, `ค่าใช้จ่าย ${MONTHS_FULL[m - 1]}`),
       h('div', { class: 'toolbar' },
         h('button', { class: 'btn sm', onclick: () => addItem(y) }, '+ เพิ่มรายการ'),
-        h('a', { class: 'btn sm primary', href: '#/log' }, '✎ จดรายจ่าย'),
+        h('a', { class: 'btn sm primary', href: '#/log' }, '+ จดรายจ่าย'),
       )),
     h('div', { class: 'sheet-wrap', 'data-scroll': 'month-sheet' },
       h('table', { class: 'sheet' },
@@ -245,7 +245,7 @@ async function editIncome(y) {
       pvd: { mode: v.pvdMode, value: round2(v.pvdValue) },
     };
   });
-  toast('บันทึกรายได้แล้ว ✦');
+  toast('บันทึกรายได้แล้ว');
 }
 
 async function addItem(y) {
@@ -319,7 +319,7 @@ async function addYear() {
   update(s => { s.years[y] = newYear(y, v.copy && prev ? s.years[prev] : null); });
   ui.year = y;
   ui.month = 1;
-  toast(`เพิ่มปี ${be(y)} แล้ว ✦`);
+  toast(`เพิ่มปี ${be(y)} แล้ว`);
 }
 
 export { rerenderSoon };

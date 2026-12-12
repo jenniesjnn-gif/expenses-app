@@ -164,7 +164,7 @@ async function saleDialog(sale) {
 
 function quickSell(p) {
   update(s => s.shop.sales.push({ id: uid(), date: ui.shopDate, productId: p.id, qty: 1, price: Number(p.price) || 0, cost: Number(p.cost) || 0 }));
-  toast(`ขาย ${p.name} 1 ${p.unit || 'ชิ้น'} ✦`);
+  toast(`ขาย ${p.name} 1 ${p.unit || 'ชิ้น'}`);
 }
 
 function sales() {

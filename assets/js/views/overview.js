@@ -31,8 +31,8 @@ export default function overview(root) {
         h('h1', { class: 'page-title display' }, greeting()),
         h('p', { class: 'page-sub' }, `${Number(today().slice(8))} ${MONTHS_FULL[m - 1]} ${be(y)}`)),
       h('div', { class: 'toolbar' },
-        h('a', { class: 'btn primary', href: '#/log' }, '✎ จดรายจ่าย'),
-        h('a', { class: 'btn', href: '#/shop', onclick: () => { ui.shopTab = 'sales'; } }, '♔ บันทึกขาย')),
+        h('a', { class: 'btn primary', href: '#/log' }, '+ จดรายจ่าย'),
+        h('a', { class: 'btn', href: '#/shop', onclick: () => { ui.shopTab = 'sales'; } }, 'บันทึกขาย')),
     ),
     h('section', { class: 'stats' },
       stat('งบตั้งต้นเดือนนี้', money(s.income.net), 'เงินเดือน − ประกันสังคม − กองทุน', false, 'hero'),
@@ -48,7 +48,7 @@ export default function overview(root) {
           h('div', { class: 'li-amt' }, r.remain < 0
             ? h('span', { class: 'badge bad' }, `⚠ เกิน ${money(-r.remain)}`)
             : h('span', { class: 'badge warn' }, `เหลือ ${money(r.remain)}`)),
-        ))) : h('div', { class: 'empty' }, 'ทุกรายการยังอยู่ในงบ เก่งมาก ✦'),
+        ))) : h('div', { class: 'empty' }, 'ทุกรายการยังอยู่ในงบ เก่งมาก'),
       ),
       h('section', { class: 'card' },
         h('div', { class: 'card-head' }, h('h2', { class: 'card-title' }, `ปี ${be(y)}`),
@@ -73,7 +73,7 @@ export default function overview(root) {
 
 function greeting() {
   const hr = new Date().getHours();
-  return hr < 12 ? 'อรุณสวัสดิ์ ✦' : hr < 18 ? 'สวัสดีตอนบ่าย ✦' : 'ราตรีแห่งความฝัน ✦';
+  return hr < 12 ? 'อรุณสวัสดิ์' : hr < 18 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนค่ำ';
 }
 
 function stat(label, value, note, bad, cls = '') {

@@ -37,7 +37,7 @@ function entryForm() {
       h('input', { type: 'number', name: 'amount', step: '0.01', min: '0.01', inputmode: 'decimal', required: true, value: draft.amount, 'data-key': 'log-amount', oninput: e => { draft.amount = e.target.value; } })),
     h('label', { class: 'field' }, h('span', {}, 'โน้ต'),
       h('input', { type: 'text', name: 'note', maxlength: 140, placeholder: 'เช่น ข้าวเย็นกับเพื่อน', value: draft.note, oninput: e => { draft.note = e.target.value; } })),
-    h('div', { class: 'form-actions' }, h('button', { type: 'submit', class: 'btn primary', disabled: !opts.length }, '✦ บันทึก')),
+    h('div', { class: 'form-actions' }, h('button', { type: 'submit', class: 'btn primary', disabled: !opts.length }, 'บันทึก')),
   );
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -46,7 +46,7 @@ function entryForm() {
     update(s => s.entries.push({ id: uid(), date: draft.date, itemId: draft.itemId, amount, note: draft.note.trim() }));
     [ui.year, ui.month] = ym(draft.date);
     draft = { ...draft, amount: '', note: '' };
-    toast(`บันทึก ${money(amount)} แล้ว ✦`);
+    toast(`บันทึก ${money(amount)} แล้ว`);
     // โฟกัสช่องเงินต่อ จะได้จดหลายรายการติดกัน
     setTimeout(() => document.querySelector('[data-key="log-amount"]')?.focus(), 60);
   });

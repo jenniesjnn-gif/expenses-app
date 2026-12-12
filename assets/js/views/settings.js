@@ -38,7 +38,7 @@ function syncCard() {
       if (!email.reportValidity() || !pw.reportValidity()) return;
       try {
         const needConfirm = await fn(email.value.trim(), pw.value);
-        toast(needConfirm ? 'ส่งอีเมลยืนยันแล้ว เปิดลิงก์ในอีเมลแล้วกลับมาเข้าสู่ระบบ' : `${label}สำเร็จ ✦`);
+        toast(needConfirm ? 'ส่งอีเมลยืนยันแล้ว เปิดลิงก์ในอีเมลแล้วกลับมาเข้าสู่ระบบ' : `${label}สำเร็จ`);
       } catch (e) {
         toast(e.message || 'ไม่สำเร็จ', 'bad');
       }
@@ -99,7 +99,7 @@ function backupCard() {
       JSON.parse(text);
       if (!(await confirmDialog('นำเข้าไฟล์นี้? ข้อมูลทั้งหมดในแอปจะถูกแทนที่ด้วยข้อมูลจากไฟล์', 'นำเข้า'))) return;
       importJSON(text);
-      toast('นำเข้าข้อมูลแล้ว ✦');
+      toast('นำเข้าข้อมูลแล้ว');
     } catch (err) {
       toast('นำเข้าไม่สำเร็จ: ' + err.message, 'bad');
     }
