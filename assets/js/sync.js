@@ -22,6 +22,8 @@ export const SETUP_SQL = `create table if not exists public.app_state (
 
 alter table public.app_state enable row level security;
 
+grant select, insert, update on public.app_state to authenticated;
+
 create policy "read own" on public.app_state for select to authenticated
   using ((select auth.uid()) = user_id);
 create policy "insert own" on public.app_state for insert to authenticated
