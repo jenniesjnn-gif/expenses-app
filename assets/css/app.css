@@ -346,3 +346,12 @@ pre.code {
 .avatar-pick.on { outline: 2px solid var(--accent-ink); outline-offset: 1px; background: var(--accent-soft); }
 /* จอแคบ: ซ่อนป้าย sync (สถานะดูได้จากจุดที่รูปโปรไฟล์) */
 @media (max-width: 520px) { .sync-pill { display: none; } }
+
+/* แก้ UI บนจอแคบ */
+.stat.hero .stat-label, .stat.hero .stat-note { color: var(--aurora-ink); opacity: .78; font-weight: 500; }
+@media (max-width: 600px) {
+  .sheet .col-bar { display: none; }   /* มือถือ: ซ่อนแถบ ใช้ไป ให้ตารางพอดีจอ */
+}
+@media (max-width: 520px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
