@@ -114,9 +114,12 @@ export function monthIncome(y, m) {
   const over = yr.incomeMonths[m] || {};
   const salary = over.salary !== undefined && over.salary !== '' ? Number(over.salary) : Number(yr.income.salary) || 0;
   const sso = deduction(yr.income.sso, salary);
-  const pvd = deduction(yr.income.pvd, salary);
+  // % กองทุนสำรองฯ ตั้งแยกเฉพาะเดือนได้ (incomeMonths[m].pvd) ไม่งั้นใช้ค่าของทั้งปี
+  const pvdOver = over.pvd !== undefined && over.pvd !== '';
+  const pvdRule = pvdOver ? { mode: 'percent', value: Number(over.pvd) } : yr.income.pvd;
+  const pvd = deduction(pvdRule, salary);
   const extra = Number(over.extra) || 0;
-  return { salary, sso, pvd, extra, net: round2(salary - sso - pvd + extra), salaryOverridden: over.salary !== undefined && over.salary !== '' };
+  return { salary, sso, pvd, extra, net: round2(salary - sso - pvd + extra), salaryOverridden: over.salary !== undefined && over.salary !== '', pvdRule, pvdOverridden: pvdOver };
 }
 
 export function itemBudget(item, m) {

@@ -8,7 +8,7 @@ a { color: var(--accent-ink); }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: calc(.7rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right)) .7rem max(1rem, env(safe-area-inset-left));
-  background: rgba(7, 13, 26, .82);
+  background: var(--appbar-bg);
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: inherit; min-width: 0; }
@@ -164,7 +164,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .link:focus-visib
 .sheet .num { text-align: right; }
 .sheet .sticky { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .sheet thead .sticky { z-index: 3; }
-.sheet tbody tr:hover td { background: #131c31; }
+.sheet tbody tr:hover td { background: var(--row-hover); }
 .sheet tfoot td { font-weight: 600; background: var(--surface-2); border-bottom: 0; }
 .sheet td.name { white-space: normal; min-width: 8.5rem; max-width: 16rem; }
 .sheet .clickable { cursor: pointer; }
@@ -243,7 +243,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .link:focus-visib
 .tooltip {
   position: fixed; z-index: 60; pointer-events: none; max-width: 260px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .5rem .7rem; font-size: .82rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .45); font-variant-numeric: tabular-nums;
+  box-shadow: var(--pop-shadow); font-variant-numeric: tabular-nums;
 }
 .tooltip b { display: block; margin-bottom: .15rem; }
 .tooltip div { display: flex; align-items: center; gap: .4rem; }
@@ -253,7 +253,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .link:focus-visib
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   display: flex; justify-content: center; gap: .15rem;
   padding: .35rem max(.5rem, env(safe-area-inset-right)) calc(.35rem + var(--safe-b)) max(.5rem, env(safe-area-inset-left));
-  background: rgba(10, 17, 32, .94);
+  background: var(--tabbar-bg);
   border-top: 1px solid var(--line);
 }
 .sheet-tabs a {
@@ -273,10 +273,10 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .link:focus-visib
 .dialog {
   width: min(500px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); overflow: auto;
   border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem;
-  background: var(--surface); color: var(--ink); box-shadow: 0 30px 70px rgba(0, 0, 0, .6);
+  background: var(--surface); color: var(--ink); box-shadow: var(--dialog-shadow);
 }
 .dialog.small { width: min(400px, calc(100vw - 1.5rem)); }
-.dialog::backdrop { background: rgba(2, 6, 14, .65); }
+.dialog::backdrop { background: var(--backdrop); }
 .dialog h3 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; }
 .dialog .actions { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; flex-wrap: wrap; }
 .dialog .spacer { flex: 1; }
@@ -288,7 +288,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .link:focus-visib
   max-width: calc(100vw - 2rem); text-align: center;
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
-.toast.bad { background: #5a1624; border-color: var(--bad); }
+.toast.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }
 
 pre.code {
   background: #050a14; color: #d6e2f0; border: 1px solid var(--line); padding: .9rem; border-radius: 10px; overflow: auto;
@@ -299,3 +299,21 @@ pre.code {
 /* ช่องปรับ % ในแถวรายได้ */
 .rate { display: flex; align-items: center; gap: .3rem; margin-top: .2rem; }
 .cell-input.rate-input { width: 4.2rem; min-width: 0; text-align: center; padding: .2rem .3rem; border-color: var(--line-strong); background: var(--surface); }
+
+/* ปุ่มสลับธีม */
+.appbar-actions { display: flex; align-items: center; gap: .45rem; }
+.theme-btn {
+  width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.theme-btn:hover { color: var(--ink); }
+.theme-btn svg { width: 17px; height: 17px; }
+.theme-btn .sun { display: none; }
+.theme-btn[data-mode="dark"] .sun { display: block; }
+.theme-btn[data-mode="dark"] .moon { display: none; }
+.cell-input.rate-input.override { background: var(--accent-soft); border-color: var(--accent); }
+/* ตารางในการ์ดแคบ (เช่น งบตั้งต้น) ให้ตัดบรรทัดได้ ไม่ล้นการ์ด */
+.card > .sheet td { white-space: normal; }
+.card > .sheet td.num { white-space: nowrap; }
+.card > .sheet .cell-input { min-width: 0; width: 7.5rem; max-width: 100%; }
+.card > .sheet .cell-input.rate-input { width: 4.2rem; }

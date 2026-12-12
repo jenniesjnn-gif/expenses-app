@@ -1,4 +1,4 @@
-/* ธีมอโรร่า: ท้องฟ้ากลางคืนกับแสงเขียว-ฟ้า-ชมพู เป็นภาพนิ่ง ไม่มีแอนิเมชันหรือ blur จึงไม่หน่วง */
+/* ธีมอโรร่า (มืดเป็นค่าเริ่มต้น, สว่างอยู่ใน [data-theme=light]): ท้องฟ้ากลางคืนกับแสงเขียว-ฟ้า-ชมพู เป็นภาพนิ่ง ไม่มีแอนิเมชันหรือ blur จึงไม่หน่วง */
 :root {
   color-scheme: dark;
   --bg: #070d1a;
@@ -31,6 +31,53 @@
   --font: "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
   --tabbar-h: 62px;
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --appbar-bg: rgba(7, 13, 26, .82);
+  --tabbar-bg: rgba(10, 17, 32, .94);
+  --row-hover: #131c31;
+  --pop-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --dialog-shadow: 0 30px 70px rgba(0, 0, 0, .6);
+  --backdrop: rgba(2, 6, 14, .65);
+  --glow-1: rgba(62, 232, 164, .22);
+  --glow-2: rgba(44, 203, 216, .18);
+  --glow-3: rgba(229, 138, 214, .16);
+  --glow-4: rgba(107, 156, 255, .10);
+}
+
+/* ธีมสว่าง: พื้นขาวกับแสงอโรร่าจาง ๆ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --ink: #111827;
+  --ink-2: #566175;
+  --ink-3: #8a94a6;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #eef2f7;
+  --line: #e3e8ef;
+  --line-strong: #cfd7e3;
+  --accent: #0f9d7a;
+  --accent-ink: #0b7f6a;
+  --accent-soft: rgba(15, 157, 122, .1);
+  --good: #13804f;
+  --good-soft: #e6f5ee;
+  --bad: #cf3048;
+  --bad-soft: #fdecef;
+  --warn: #9a5a00;
+  --warn-soft: #fdf2e1;
+  --s1: #257de0;
+  --s2: #f47230;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+  --appbar-bg: rgba(246, 248, 251, .88);
+  --tabbar-bg: rgba(255, 255, 255, .95);
+  --row-hover: #f6f8fb;
+  --pop-shadow: 0 8px 24px rgba(16, 24, 40, .12);
+  --dialog-shadow: 0 24px 60px rgba(16, 24, 40, .2);
+  --backdrop: rgba(15, 23, 42, .35);
+  --glow-1: rgba(62, 232, 164, .20);
+  --glow-2: rgba(44, 203, 216, .14);
+  --glow-3: rgba(229, 138, 214, .14);
+  --glow-4: rgba(107, 156, 255, .08);
 }
 
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
@@ -49,10 +96,10 @@ body {
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60% 38% at 18% 0%, rgba(62, 232, 164, .22), transparent 70%),
-    radial-gradient(48% 34% at 62% 4%, rgba(44, 203, 216, .18), transparent 70%),
-    radial-gradient(40% 30% at 92% 10%, rgba(229, 138, 214, .16), transparent 70%),
-    radial-gradient(70% 50% at 50% 115%, rgba(107, 156, 255, .10), transparent 70%);
+    radial-gradient(60% 38% at 18% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(48% 34% at 62% 4%, var(--glow-2), transparent 70%),
+    radial-gradient(40% 30% at 92% 10%, var(--glow-3), transparent 70%),
+    radial-gradient(70% 50% at 50% 115%, var(--glow-4), transparent 70%);
 }
 
 .display { font-weight: 600; letter-spacing: -.02em; color: var(--ink); }

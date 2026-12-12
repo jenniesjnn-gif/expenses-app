@@ -2,6 +2,7 @@
 import { state, exportJSON, importJSON, productName } from '../store.js';
 import { h, download, today, toast, confirmDialog } from '../util.js';
 import * as sync from '../sync.js';
+import * as theme from '../theme.js';
 
 let unsub = null;
 
@@ -16,10 +17,25 @@ export default function settings(root) {
   root.append(
     h('section', { class: 'page-head' }, h('div', {},
       h('h1', { class: 'page-title display' }, 'ตั้งค่า'),
-      h('p', { class: 'page-sub' }, 'sync ข้ามอุปกรณ์ สำรองข้อมูล และติดตั้งเป็นแอป'))),
+      h('p', { class: 'page-sub' }, 'ธีม sync ข้ามอุปกรณ์ สำรองข้อมูล และติดตั้งเป็นแอป'))),
+    themeCard(),
     syncCard(),
     h('div', { class: 'grid c2' }, backupCard(), installCard()),
   );
+}
+
+function themeCard() {
+  const opts = [['auto', 'ตามเครื่อง'], ['light', 'สว่าง'], ['dark', 'มืด']];
+  const seg = h('div', { class: 'seg' }, ...opts.map(([v, label]) => h('button', {
+    type: 'button', class: theme.pref() === v ? 'on' : '',
+    onclick: () => {
+      theme.setPref(v);
+      seg.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', opts[i][0] === v));
+    },
+  }, label)));
+  return h('section', { class: 'card' },
+    h('div', { class: 'card-head' }, h('h2', { class: 'card-title' }, 'ธีม'), seg),
+    h('p', { class: 'small muted', style: 'margin:0' }, 'ตามเครื่อง = สลับสว่าง/มืดตามการตั้งค่าของมือถือหรือคอม · กดปุ่มพระจันทร์/พระอาทิตย์มุมขวาบนเพื่อสลับเร็ว ๆ ได้'));
 }
 
 function syncCard() {
