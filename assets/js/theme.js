@@ -14,7 +14,7 @@ export function current() {
 function apply() {
   const t = current();
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#070d1a' : '#f6f8fb');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#0b1630' : '#cfeeff');
   const btn = document.getElementById('theme-btn');
   if (btn) {
     const next = t === 'dark' ? 'สว่าง' : 'มืด';

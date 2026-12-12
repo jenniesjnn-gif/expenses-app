@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dreamy Ledger · สมุดบัญชีแห่งความฝัน</title>
-  <meta name="theme-color" content="#070d1a">
+  <meta name="theme-color" content="#cfeeff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Dreamy Ledger">
@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     // ตั้งธีมก่อนโหลด CSS เพื่อไม่ให้หน้าจอกระพริบ
     (function () {
@@ -27,8 +27,8 @@
 <body>
   <header class="appbar">
     <a class="brand" href="#/overview">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span>
-      <span class="brand-title">Dreamy Ledger</span>
+      <img class="brand-mark" src="assets/icon.svg" alt="" width="38" height="38">
+      <span><span class="brand-title">Dreamy Ledger</span><span class="brand-sub">สวนบัญชีแห่งความฝัน</span></span>
     </a>
     <div class="appbar-actions">
     <button type="button" id="theme-btn" class="theme-btn" aria-label="สลับธีม">
@@ -53,6 +53,6 @@
   </nav>
 
   <div id="tooltip" class="tooltip" hidden></div>
-  <script type="module" src="assets/js/main.js?v=9"></script>
+  <script type="module" src="assets/js/main.js?v=10"></script>
 </body>
 </html>
