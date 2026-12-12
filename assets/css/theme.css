@@ -9,6 +9,13 @@
   --ink-2: #4f6b5a;
   --ink-3: #7f978a;
   --surface: rgba(255, 255, 255, .95);
+  /* กระจกใส */
+  --glass: rgba(255, 255, 255, .52);
+  --glass-strong: rgba(255, 255, 255, .72);
+  --glass-border: rgba(255, 255, 255, .75);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25);
+  --glass-shadow: 0 10px 30px -12px rgba(30, 70, 50, .35);
+  --glass-blur: blur(18px) saturate(180%);
   --surface-strong: #ffffff;
   --surface-solid: #ffffff;
   --surface-2: #f1f8ef;
@@ -59,6 +66,12 @@
   --ink-2: #b2c0d6;
   --ink-3: #7d8ca6;
   --surface: rgba(17, 28, 52, .95);
+  --glass: rgba(20, 30, 58, .5);
+  --glass-strong: rgba(20, 30, 58, .72);
+  --glass-border: rgba(255, 255, 255, .14);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, .65);
+  --glass-blur: blur(18px) saturate(160%);
   --surface-strong: #13203a;
   --surface-solid: #13203a;
   --surface-2: #1b2a4a;

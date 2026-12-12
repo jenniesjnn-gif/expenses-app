@@ -389,3 +389,76 @@ select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-col
 select option { background: var(--surface-solid); color: var(--ink); }
 select::-ms-expand { display: none; }
 input[type=date] { cursor: pointer; }
+
+/* ===== dropdown ของเว็บเอง ===== */
+.dd { position: relative; display: block; width: 100%; }
+.dd.dd-inline { display: inline-block; width: auto; }
+.dd-native { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; pointer-events: none; }
+.dd-btn {
+  width: 100%; min-height: 40px; display: flex; align-items: center; gap: .5rem; text-align: left; cursor: pointer;
+  padding: .5rem 2.4rem .5rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--surface-solid) var(--chev) no-repeat right .8rem center / 16px; font-size: 16px; font-weight: 500; color: var(--ink);
+}
+@media (min-width: 1024px) { .dd-btn { font-size: .92rem; } }
+.dd-inline .dd-btn { width: auto; min-width: 7rem; }
+.dd-btn:hover { border-color: var(--accent); }
+.dd-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dd-btn:disabled { opacity: .5; cursor: default; }
+.dd.open .dd-btn { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dd-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd-list {
+  position: fixed; z-index: 80; overflow: auto; padding: 6px;
+  background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 16px;
+  box-shadow: var(--pop-shadow); overscroll-behavior: contain;
+}
+.dd-opt {
+  display: flex; align-items: center; gap: .5rem; padding: .6rem .75rem; border-radius: 10px; cursor: pointer;
+  font-size: .95rem; color: var(--ink); line-height: 1.35;
+}
+.dd-opt.active { background: var(--accent-soft); }
+.dd-opt.on { color: var(--accent-ink); font-weight: 600; }
+.dd-opt.disabled { opacity: .45; cursor: default; }
+.dd-check { width: 18px; height: 18px; flex: none; display: grid; place-items: center; visibility: hidden; }
+.dd-check svg { width: 16px; height: 16px; }
+.dd-opt.on .dd-check { visibility: visible; }
+
+/* ===== กระจกใส (แบบ iOS) ===== */
+.card, .appbar, .sheet-tabs, .dialog, .dd-list, .tooltip, .toast, .sync-pill, .theme-btn {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+.card { border-radius: 24px; }
+.appbar { border-width: 0 0 1px; box-shadow: var(--glass-shine); }
+.dialog, .dd-list { background: var(--glass-strong); }
+.dialog { border-radius: 28px; }
+.dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dd-list { border-radius: 18px; }
+.toast { color: var(--ink); }
+/* แถบเมนูล่างลอยเป็นแคปซูลแบบ dock */
+.sheet-tabs {
+  left: 50%; right: auto; transform: translateX(-50%);
+  bottom: calc(10px + var(--safe-b)); width: min(560px, calc(100% - 20px));
+  border-radius: 30px; padding: .3rem; border-width: 1px;
+}
+.sheet-tabs a { border-radius: 24px; }
+.sheet-tabs a.on { background: var(--glass-strong); box-shadow: var(--glass-shine); }
+.view { padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 2.2rem); }
+.toast { bottom: calc(var(--tabbar-h) + var(--safe-b) + 1.6rem); }
+/* ช่องกรอกและตารางในกระจก */
+input:not([type=checkbox]):not([type=radio]):not(.cell-input), textarea, .dd-btn {
+  background-color: var(--glass-strong); border-color: var(--glass-border);
+}
+.sheet thead th, .sheet .sticky { background: transparent; }
+.sheet-wrap .sheet thead th, .sheet-wrap .sheet .sticky { background: var(--surface-solid); }
+.sheet tfoot td { background: var(--glass-strong); }
+.seg { background: rgba(120, 140, 130, .14); }
+.stat.hero { box-shadow: var(--glass-shine), var(--glass-shadow); }
+/* เครื่องที่ตั้งให้ลดความโปร่งใส หรือไม่รองรับ blur */
+@media (prefers-reduced-transparency: reduce) {
+  .card, .appbar, .sheet-tabs, .dialog, .dd-list { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .appbar, .sheet-tabs, .dialog, .dd-list { background: var(--surface); }
+}
