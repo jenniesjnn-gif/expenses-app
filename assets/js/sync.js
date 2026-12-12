@@ -47,7 +47,7 @@ function setStatus(state, text) {
   status = { state, text };
   const pill = document.getElementById('sync-pill');
   if (pill) { pill.dataset.state = state; pill.querySelector('.label').textContent = text; }
-  listeners.forEach(l => l(status));
+  [...listeners].forEach(l => l(status));
 }
 
 async function makeClient() {

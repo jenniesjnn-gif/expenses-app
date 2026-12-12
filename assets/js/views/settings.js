@@ -8,7 +8,10 @@ let unsub = null;
 export default function settings(root) {
   // อัปเดตหน้าเมื่อสถานะ sync เปลี่ยน
   unsub?.();
-  unsub = sync.onStatus(() => { if (location.hash.startsWith('#/settings')) window.dispatchEvent(new HashChangeEvent('hashchange')); });
+  unsub = sync.onStatus(() => {
+    // วาดใหม่หลังจบรอบแจ้งเตือน (วาดทันทีจะสมัคร listener ซ้ำระหว่างวนลูป)
+    setTimeout(() => { if (location.hash.startsWith('#/settings')) window.dispatchEvent(new HashChangeEvent('hashchange')); }, 0);
+  });
 
   root.append(
     h('section', { class: 'page-head' }, h('div', {},

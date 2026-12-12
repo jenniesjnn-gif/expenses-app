@@ -82,7 +82,7 @@ function persist() {
   state.updatedAt = Date.now();
   localStorage.setItem(KEY, JSON.stringify(state));
   if (pushHook) pushHook();
-  listeners.forEach(l => l());
+  [...listeners].forEach(l => l());
 }
 /** ยังไม่เคยบันทึกอะไรเลย (เครื่องใหม่) */
 export const isPristine = () => !state.updatedAt;
@@ -90,7 +90,7 @@ export function replaceState(next, { fromCloud = false } = {}) {
   state = normalize(next);
   if (fromCloud) {
     localStorage.setItem(KEY, JSON.stringify(state));
-    listeners.forEach(l => l());
+    [...listeners].forEach(l => l());
   } else {
     persist();
   }
