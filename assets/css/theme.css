@@ -51,6 +51,8 @@
   --tabbar-bg: rgba(255, 255, 255, .95);
   --row-hover: rgba(255, 255, 255, .55);
   --row-hover-ring: rgba(217, 61, 120, .18);
+  --total-bg: #ffe2ec;
+  --total-ring: rgba(217, 61, 120, .22);
   --pop-shadow: 0 10px 28px rgba(33, 80, 50, .18);
   --dialog-shadow: 0 30px 70px rgba(33, 80, 50, .28);
   --backdrop: rgba(30, 60, 45, .35);
@@ -99,6 +101,8 @@
   --tabbar-bg: rgba(14, 25, 50, .95);
   --row-hover: rgba(255, 255, 255, .07);
   --row-hover-ring: rgba(255, 148, 187, .22);
+  --total-bg: #3a2b4f;
+  --total-ring: rgba(255, 148, 187, .3);
   --pop-shadow: 0 10px 30px rgba(0, 0, 0, .5);
   --dialog-shadow: 0 30px 70px rgba(0, 0, 0, .6);
   --backdrop: rgba(3, 8, 20, .6);

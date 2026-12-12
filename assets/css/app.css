@@ -486,3 +486,17 @@ input:not([type=checkbox]):not([type=radio]):not(.cell-input), textarea, .dd-btn
   .sheet-wrap:not(.tall) .sheet tbody tr:hover td.sticky { background: var(--row-hover); }
 }
 .sheet td.neg { border-radius: 10px; }
+
+/* แถวรวม: แถบชมพูอ่อนแถบเดียวต่อเนื่องทั้งแถว มุมมนสองข้าง */
+.sheet tfoot td, .sheet tfoot td.sticky {
+  background: var(--total-bg) !important; background-attachment: local;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 var(--total-ring), inset 0 -1px 0 var(--total-ring);
+  border-bottom: 0; padding-top: .65rem; padding-bottom: .65rem;
+}
+.sheet tfoot td:first-child { border-radius: 16px 0 0 16px; box-shadow: inset 1px 0 0 var(--total-ring), inset 0 1px 0 var(--total-ring), inset 0 -1px 0 var(--total-ring); }
+.sheet tfoot td:last-child { border-radius: 0 16px 16px 0; box-shadow: inset -1px 0 0 var(--total-ring), inset 0 1px 0 var(--total-ring), inset 0 -1px 0 var(--total-ring); }
+.sheet tfoot td:only-child { border-radius: 16px; }
+.sheet tfoot td:first-child { color: var(--accent-ink); }
+/* เว้นขอบให้แถบรวมไม่ชิดขอบการ์ด */
+.card.flush .sheet-wrap { padding: 0 .5rem .5rem; }
