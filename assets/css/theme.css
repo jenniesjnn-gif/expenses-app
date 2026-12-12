@@ -1,37 +1,39 @@
-/* ธีม minimal: พื้นขาว ตัวอักษรเทาเข้ม สีหลักสีเดียว ไม่มีเอฟเฟกต์หนัก ๆ */
+/* ธีมอโรร่า: ท้องฟ้ากลางคืนกับแสงเขียว-ฟ้า-ชมพู เป็นภาพนิ่ง ไม่มีแอนิเมชันหรือ blur จึงไม่หน่วง */
 :root {
-  color-scheme: light;
-  --bg: #f7f7f5;
-  --ink: #1c1c1e;
-  --ink-2: #6b6b70;
-  --ink-3: #9a9aa0;
-  --surface: #ffffff;
-  --surface-strong: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-2: #f2f2f0;
-  --line: #e8e8e5;
-  --line-strong: #d9d9d5;
-  --accent: #1c1c1e;          /* ปุ่มหลักสีดำ */
-  --accent-ink: #2563eb;      /* ลิงก์และสถานะที่เลือก */
-  --accent-soft: #eef3fe;
-  --good: #16794c;
-  --good-soft: #e8f5ee;
-  --bad: #d1343b;
-  --bad-soft: #fdeeee;
-  --warn: #a15c00;
-  --warn-soft: #fdf3e3;
-  /* สีกราฟ (ผ่านการตรวจ CVD บนพื้นขาว) */
-  --s1: #257de0;
-  --s2: #f47230;
+  color-scheme: dark;
+  --bg: #070d1a;
+  --ink: #e9eff8;
+  --ink-2: #a3b2c9;
+  --ink-3: #6f7f99;
+  --surface: #0f1729;
+  --surface-strong: #0f1729;
+  --surface-solid: #0f1729;
+  --surface-2: #17213a;
+  --line: #1d2842;
+  --line-strong: #2a3856;
+  --aurora: linear-gradient(115deg, #3ee8a4 0%, #2ccbd8 45%, #6b9cff 80%, #e58ad6 100%);
+  --aurora-ink: #04131a;       /* ตัวอักษรบนพื้นอโรร่า */
+  --accent: #3ee8a4;
+  --accent-ink: #5fe3c4;       /* ลิงก์และสถานะที่เลือก */
+  --accent-soft: rgba(62, 232, 164, .12);
+  --good: #3fdc94;
+  --good-soft: rgba(63, 220, 148, .13);
+  --bad: #ff6f85;
+  --bad-soft: rgba(255, 111, 133, .13);
+  --warn: #f2b84b;
+  --warn-soft: rgba(242, 184, 75, .14);
+  /* สีกราฟ (ผ่านการตรวจ CVD บนพื้นมืด) */
+  --s1: #4c9df0;
+  --s2: #c98a2c;
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset;
   --font: "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
   --tabbar-h: 62px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
   font-family: var(--font);
@@ -42,6 +44,15 @@ body {
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
+}
+/* ม่านแสงอโรร่า: วาดครั้งเดียว ตรึงไว้กับหน้าจอ */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 38% at 18% 0%, rgba(62, 232, 164, .22), transparent 70%),
+    radial-gradient(48% 34% at 62% 4%, rgba(44, 203, 216, .18), transparent 70%),
+    radial-gradient(40% 30% at 92% 10%, rgba(229, 138, 214, .16), transparent 70%),
+    radial-gradient(70% 50% at 50% 115%, rgba(107, 156, 255, .10), transparent 70%);
 }
 
 .display { font-weight: 600; letter-spacing: -.02em; color: var(--ink); }

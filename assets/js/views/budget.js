@@ -72,7 +72,7 @@ function monthView() {
           h('td', { class: 'num' }, cellInput(inc.salary, v => setIncomeMonth(y, m, 'salary', v === '' ? undefined : v), { cls: inc.salaryOverridden ? 'override' : '' })),
         ),
         h('tr', {}, h('td', {}, 'ประกันสังคม', h('div', { class: 'small muted' }, ruleText(yr.income.sso))), h('td', { class: 'num minus' }, '−' + money(inc.sso))),
-        h('tr', {}, h('td', {}, 'กองทุนสำรองเลี้ยงชีพ', h('div', { class: 'small muted' }, ruleText(yr.income.pvd))), h('td', { class: 'num minus' }, '−' + money(inc.pvd))),
+        h('tr', {}, h('td', {}, 'กองทุนสำรองเลี้ยงชีพ', pvdRate(y, yr)), h('td', { class: 'num minus' }, '−' + money(inc.pvd))),
         h('tr', {}, h('td', {}, 'รายรับอื่นเดือนนี้', h('div', { class: 'small muted' }, 'เช่น โบนัส OT (ไม่บังคับ)')),
           h('td', { class: 'num' }, cellInput(inc.extra || '', v => setIncomeMonth(y, m, 'extra', v === '' ? undefined : v), { placeholder: '0' }))),
       ),
@@ -131,6 +131,20 @@ function stat(label, value, note = '', cls = '', bad = false) {
     h('div', { class: 'stat-label' }, label),
     h('div', { class: 'stat-value' + (bad ? ' neg' : '') }, value),
     note ? h('div', { class: 'stat-note' }, note) : null);
+}
+
+// ช่องปรับ % กองทุนสำรองฯ ในแถว (ใช้กับทั้งปี)
+function pvdRate(y, yr) {
+  const p = yr.income.pvd;
+  if (p.mode === 'amount') return h('div', { class: 'small muted' }, ruleText(p));
+  const input = cellInput(p.value || 0, v => {
+    const val = v === '' ? 0 : Math.min(100, Math.max(0, v));
+    update(s => { s.years[y].income.pvd = { mode: 'percent', value: val }; });
+    toast(`กองทุนสำรองฯ ${num(val)}% ของเงินเดือน (ทั้งปี ${be(y)})`);
+  }, { cls: 'rate-input' });
+  input.setAttribute('aria-label', 'เปอร์เซ็นต์กองทุนสำรองเลี้ยงชีพ');
+  input.dataset.key = 'pvd-rate';
+  return h('div', { class: 'rate small muted' }, input, '% ของเงินเดือน');
 }
 
 function ruleText(r) {
