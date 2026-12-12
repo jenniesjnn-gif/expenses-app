@@ -5,14 +5,47 @@ const KEY = 'dream-ledger:v2';
 const listeners = new Set();
 let pushHook = null;
 
+// ค่าใช้จ่ายประจำ: งบเริ่มต้นของทุกเดือน (เดือนไหนอยากปรับ แก้เฉพาะเดือนนั้นได้)
 const DEFAULT_ITEMS = [
-  ['บัตรเครดิต', 3000], ['ค่าที่พัก', 0], ['ค่าอาหาร', 0], ['ค่าเดินทาง', 0],
-  ['ค่าโทรศัพท์/อินเทอร์เน็ต', 0], ['ค่าน้ำ-ไฟ', 0], ['เงินออม', 0], ['อื่น ๆ', 0],
+  ['บัตรเครดิต (UOB)', 1500], ['บัตรเครดิต (SCB)', 1500], ['ค่า Shopee', 1000], ['ค่าเน็ต', 600], ['อื่นๆ', 0],
 ];
+// รายการเริ่มต้นชุดเก่า: ใช้ตอนย้ายข้อมูลเดิม
+const OLD_DEFAULTS = { 'บัตรเครดิต': 3000, 'ค่าที่พัก': 0, 'ค่าอาหาร': 0, 'ค่าเดินทาง': 0, 'ค่าโทรศัพท์/อินเทอร์เน็ต': 0, 'ค่าน้ำ-ไฟ': 0, 'เงินออม': 0, 'อื่น ๆ': 0 };
+const bare = n => String(n || '').replace(/\s+/g, '').toLowerCase();
+
+/**
+ * ย้ายข้อมูลเดิมมาใช้รายการประจำชุดใหม่ (ทำครั้งเดียว ทำซ้ำได้ไม่เสียหาย)
+ * - รายการที่ชื่อตรงกันใช้ของเดิม (บันทึกรายจ่ายไม่หาย)
+ * - ลบเฉพาะรายการเริ่มต้นชุดเก่าที่ยังไม่เคยแตะ (ไม่มีรายจ่าย ไม่ได้แก้งบ)
+ * - รายการที่สร้างเองหรือมีรายจ่ายแล้ว เก็บไว้ต่อท้าย
+ */
+function applyFixedItems(s) {
+  if (s.fixedItems === 1) return s;
+  for (const [y, yr] of Object.entries(s.years || {})) {
+    const items = Array.isArray(yr.items) ? yr.items : [];
+    const used = new Set(s.entries.filter(e => String(e.date).startsWith(y + '-')).map(e => e.itemId));
+    const fixed = DEFAULT_ITEMS.map(([name, budget]) => {
+      const old = items.find(i => bare(i.name) === bare(name));
+      return old ? { ...old, name } : { id: uid(), name, budget, months: {} };
+    });
+    const taken = new Set(fixed.map(i => i.id));
+    const rest = items.filter(i => {
+      if (taken.has(i.id)) return false;
+      const oldDefault = Object.keys(OLD_DEFAULTS).find(n => bare(n) === bare(i.name));
+      const untouched = oldDefault !== undefined && Number(i.budget || 0) === OLD_DEFAULTS[oldDefault]
+        && !Object.keys(i.months || {}).length && !used.has(i.id);
+      return !untouched;
+    });
+    yr.items = [...fixed, ...rest];
+  }
+  s.fixedItems = 1;
+  return s;
+}
 
 function emptyState() {
   return {
     version: 2,
+    fixedItems: 1,
     updatedAt: 0,
     years: {},
     entries: [],
@@ -42,13 +75,14 @@ export function newYear(year, from) {
 function normalize(s) {
   const base = emptyState();
   if (!s || typeof s !== 'object' || s.version !== 2) throw new Error('ไฟล์ไม่ใช่ข้อมูลของแอปนี้');
-  return {
+  return applyFixedItems({
     ...base,
     ...s,
     shop: { ...base.shop, ...(s.shop || {}) },
     years: s.years || {},
     entries: Array.isArray(s.entries) ? s.entries : [],
-  };
+    fixedItems: s.fixedItems, // ใช้ค่าจากข้อมูลจริง ไม่ใช่จากค่าเริ่มต้น
+  });
 }
 
 export let state = (() => {

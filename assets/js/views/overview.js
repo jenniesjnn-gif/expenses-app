@@ -1,5 +1,5 @@
 // แท็บภาพรวม: เดือนนี้ ปีนี้ และร้านค้า ในหน้าเดียว
-import { ensureYear, monthSheet, shopReport } from '../store.js';
+import { state, ensureYear, monthSheet, shopReport } from '../store.js';
 import { h, money, round2, MONTHS, MONTHS_FULL, be, today, ym, daysInMonth } from '../util.js';
 import { ui } from '../ui.js';
 import { barChart, esc } from '../charts.js';
@@ -73,7 +73,9 @@ export default function overview(root) {
 
 function greeting() {
   const hr = new Date().getHours();
-  return hr < 12 ? 'อรุณสวัสดิ์' : hr < 18 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนค่ำ';
+  const hi = hr < 12 ? 'อรุณสวัสดิ์' : hr < 18 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนค่ำ';
+  const name = (state.profile?.name || '').trim();
+  return name ? `${hi} ${name}` : hi;
 }
 
 function stat(label, value, note, bad, cls = '') {

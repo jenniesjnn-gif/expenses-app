@@ -2,6 +2,7 @@ import { onChange } from './store.js';
 import { debounce } from './util.js';
 import * as sync from './sync.js';
 import * as theme from './theme.js';
+import * as profile from './profile.js';
 import overview from './views/overview.js';
 import budget from './views/budget.js';
 import log from './views/log.js';
@@ -60,5 +61,6 @@ window.addEventListener('resize', debounce(() => {
 if (!location.hash) history.replaceState(null, '', '#/overview');
 theme.start();
 render({ reset: true });
+profile.start();
 sync.start();
 document.getElementById('sync-pill').addEventListener('click', () => { location.hash = '#/settings'; });
