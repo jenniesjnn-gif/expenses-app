@@ -6,12 +6,12 @@
   --bg: #cfeeff;
   --scene: url("../img/garden-day.svg");
   --ink: #213a2c;
-  --ink-2: #4f6b5a;
-  --ink-3: #7f978a;
+  --ink-2: #3d5a49;
+  --ink-3: #5f7769;
   --surface: rgba(255, 255, 255, .95);
   /* กระจกใส */
-  --glass: rgba(255, 255, 255, .52);
-  --glass-strong: rgba(255, 255, 255, .72);
+  --glass: rgba(255, 255, 255, .72);
+  --glass-strong: rgba(255, 255, 255, .86);
   --glass-border: rgba(255, 255, 255, .75);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25);
   --glass-shadow: 0 10px 30px -12px rgba(30, 70, 50, .35);
@@ -66,11 +66,11 @@
   --bg: #0b1630;
   --scene: url("../img/garden-night.svg");
   --ink: #eef3fb;
-  --ink-2: #b2c0d6;
-  --ink-3: #7d8ca6;
+  --ink-2: #c9d4e6;
+  --ink-3: #9aa8c0;
   --surface: rgba(17, 28, 52, .95);
-  --glass: rgba(20, 30, 58, .5);
-  --glass-strong: rgba(20, 30, 58, .72);
+  --glass: rgba(18, 28, 54, .74);
+  --glass-strong: rgba(18, 28, 54, .88);
   --glass-border: rgba(255, 255, 255, .14);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04);
   --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, .65);
