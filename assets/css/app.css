@@ -537,3 +537,22 @@ body { line-height: 1.55; }
   .card.flush .card-head { padding: 1rem 1.05rem 0; }
   .sheet th, .sheet td { padding: .56rem .5rem; }
 }
+
+/* ===== ลำดับความเด่น: หัวข้อ > ชื่อรายการ > เนื้อหา ===== */
+.page-title { font-weight: 700; font-size: clamp(1.7rem, 4.5vw, 2.15rem); }
+.card-title { font-size: 1.22rem; font-weight: 700; color: var(--ink); }
+.card-title::before { width: 22px; height: 22px; }
+/* หัวตาราง (รายการ / งบ / ใช้จริง / คงเหลือ) */
+.sheet thead th { font-size: .95rem; font-weight: 700; color: var(--accent-ink); border-bottom: 2px solid var(--total-ring); }
+/* ชื่อฟิลด์ในฟอร์ม (วันที่ / รายการ / จำนวนเงิน) */
+.field > span:first-child { font-size: .98rem; font-weight: 700; color: var(--ink); }
+.stat-label { font-size: .95rem; font-weight: 700; color: var(--ink); }
+.day-head { font-size: .88rem; font-weight: 700; color: var(--accent-ink); }
+.dialog h3 { font-size: 1.3rem; font-weight: 700; }
+/* เนื้อหา: น้ำหนักปกติ */
+.sheet tbody td, .li-title, .dd-btn, select { font-weight: 400; }
+.sheet tfoot td { font-weight: 700; }
+@media (max-width: 600px) { .sheet thead th { font-size: .88rem; } .card-title { font-size: 1.14rem; } }
+/* แถบรวม: ไม่ใช้เส้นขอบแยกทีละช่อง (จอที่ขยาย 125%/150% จะเห็นเป็นเส้นคั่น) */
+.sheet tfoot td, .sheet tfoot td.sticky, .sheet tfoot td:first-child, .sheet tfoot td:last-child { box-shadow: none; }
+.sheet tfoot td + td { box-shadow: -1px 0 0 var(--total-bg); }
